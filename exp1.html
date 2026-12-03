@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Client-Server & HTTP Inspection Demo</title>
+</head>
+<body>
+  <h1>Client-Server Architecture & HTTP Inspector</h1>
+  <p><strong>Client:</strong> Web browser (Chrome, Edge, Firefox) that initiates HTTP/HTTPS requests and renders responses.</p>
+  <p><strong>Server:</strong> Remote host running web server software (Apache, Nginx, Node.js) that processes requests and returns status codes (200, 304, 404, 500).</p>
+  <ol>
+    <li>Open DevTools (<code>F12</code> or <code>Ctrl+Shift+I</code>) and select the <strong>Network</strong> tab.</li>
+    <li>Reload the page (<code>Ctrl+R</code>) and click the document request entry.</li>
+    <li>Inspect <strong>Request Headers</strong> and <strong>Response Headers</strong>.</li>
+  </ol>
+  <button type="button" onclick="fetchData()">Send Sample Fetch Request</button>
+  <pre id="output">Click the button to observe a live network request in DevTools.</pre>
+  <script>
+    function fetchData() {
+      fetch("https://jsonplaceholder.typicode.com/todos/1")
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { status: res.status, data: data };
+          });
+        })
+        .then(function (result) {
+          document.getElementById("output").textContent =
+            "HTTP Status: " + result.status + "\n" + JSON.stringify(result.data, null, 2);
+        })
+        .catch(function (err) {
+          document.getElementById("output").textContent = "Request info: " + err.message;
+        });
+    }
+  </script>
+</body>
+</html>
