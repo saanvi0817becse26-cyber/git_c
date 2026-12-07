@@ -1,0 +1,8 @@
+#include <stdio.h>
+/* Multi-line comment:
+   Demonstrates basic syntax and main() function in C */
+int main(void) {
+    // Single-line comment printing message to console
+    printf("Hello, C!\n");
+    return 0;
+}
